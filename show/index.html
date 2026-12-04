@@ -585,7 +585,7 @@ function show(sc){ if(!sc) return; locals.forEach(t=>{clearTimeout(t);clearInter
   scenes.forEach(s=>s.classList.remove("on")); document.body.classList.remove("quiet"); cur=sc; fillPool(sc); sc.classList.add("on"); stage.dataset.act=sc.dataset.act;
   const list=actScenes(sc.dataset.act); $("#hud").textContent=sc.dataset.act==="4"?"":NAMES[sc.dataset.act];
   $$("#bar [data-go]").forEach(b=>b.classList.toggle("cur",b.dataset.go===sc.dataset.act));
-  release(); HOOKS[sc.id]?.(); if(sc.id==="v1"){drawVotes(); micNote(); micOn();}
+  release(); $$(".fl").forEach(x=>x.remove()); HOOKS[sc.id]?.(); if(sc.id==="v1"){drawVotes(); micNote(); micOn();}
   if(auto&&sc.dataset.dur) timer=setTimeout(()=>step(1,true),sc.dataset.dur*1000);
   history.replaceState(null,"","#"+sc.id);}
 function step(d,loop){const list=actScenes(cur.dataset.act); let i=list.indexOf(cur)+d; if(loop||cur.dataset.act!=="4") i=(i+list.length)%list.length; else i=Math.max(0,Math.min(list.length-1,i)); if(list[i]!==cur||loop) show(list[i]);}
