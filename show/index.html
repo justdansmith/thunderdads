@@ -158,9 +158,9 @@ body:not(.idle) .mv .minus{opacity:1}
 #v1 .mv{padding:20px 30px 16px}
 #v1 .mv svg{width:130px;height:130px}
 #v1 .mv h3{font-size:52px;min-height:110px}
-#v1 .mv .bar{height:150px}
+#v1 .mv .bar{height:120px}
 #v1 .mv input{font-size:84px;height:96px}
-.mchint{position:absolute;left:0;right:0;bottom:128px;font-size:26px;color:#44566a;font-family:system-ui,sans-serif;z-index:6}
+.mchint{position:absolute;left:0;right:0;bottom:152px;font-size:26px;color:rgba(255,255,255,.78);font-family:system-ui,sans-serif;z-index:6}
 /* reveal */
 #v2 .drum{font-size:150px;margin-top:200px;animation:wig .15s infinite}
 #v2 .win{display:none}
@@ -510,7 +510,7 @@ const cv=$("#snow"),cx=cv.getContext("2d"); const flakes=Array.from({length:130}
 /* ---------- votes ---------- */
 const VK="kno-votes-2026-12-04"; let votes={klaus:0,grinch:0,shaun:0};
 try{Object.assign(votes,JSON.parse(localStorage.getItem(VK)||"{}"))}catch(e){}
-function drawVotes(){const max=Math.max(1,...Object.values(votes)); $$("#vote .mv").forEach(c=>{const n=votes[c.dataset.k]||0; const inp=$("input",c); if(document.activeElement!==inp) inp.value=n; $(".bar i",c).style.height=(8+142*n/max)+"px";}); try{localStorage.setItem(VK,JSON.stringify(votes))}catch(e){} }
+function drawVotes(){const max=Math.max(1,...Object.values(votes)); $$("#vote .mv").forEach(c=>{const n=votes[c.dataset.k]||0; const inp=$("input",c); if(document.activeElement!==inp) inp.value=n; $(".bar i",c).style.height=(8+112*n/max)+"px";}); try{localStorage.setItem(VK,JSON.stringify(votes))}catch(e){} }
 function addVote(k,d){votes[k]=Math.max(0,(votes[k]||0)+d); $$("#vote .mv").forEach(c=>c.classList.remove("tied")); drawVotes(); if(d>0) tone(Math.min(1400,500+votes[k]*6),.1,"triangle",.15);}
 $("#vote").addEventListener("click",e=>{const c=e.target.closest(".mv"); if(!c) return; if(e.target.matches("input")) return; addVote(c.dataset.k,e.target.matches(".minus")?-1:5);});
 $("#vote").addEventListener("input",e=>{const c=e.target.closest(".mv"); votes[c.dataset.k]=Math.max(0,parseInt(e.target.value)||0); drawVotes();});
