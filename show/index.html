@@ -165,6 +165,7 @@ body:not(.idle) .mv .minus{opacity:1}
 #v1 .mv.live{border-color:var(--amber);transform:scale(1.06);box-shadow:0 0 90px rgba(254,195,34,.55)}
 .mv .key{position:absolute;left:22px;top:18px;width:64px;height:64px;line-height:64px;border-radius:16px;background:var(--amber);color:#1a1440;font-size:40px}
 #v1 .mv .bar{position:relative}
+#v1 .mv.live .bar i{transition:none}
 .mv .bar u{position:absolute;bottom:0;left:50%;margin-left:-125px;width:250px;height:0;border-radius:26px 26px 0 0;background:rgba(255,255,255,.4)}
 .mv .bar i{position:relative}
 .fl{position:absolute;left:0;top:0;width:150px;height:150px;z-index:7;pointer-events:none;animation:flx 6.5s linear both}
@@ -203,7 +204,7 @@ body:not(.idle) .mv .minus{opacity:1}
 #v5 h2{margin-top:300px;animation:fadeout 7s 2s both}
 #v5 .sub{animation:fadeout 7s 2s both}
 @keyframes fadeout{to{opacity:0}}
-body.quiet #snow,body.quiet .hills,body.quiet .bulbs,body.quiet .moon,body.quiet #hud{transition:opacity 3s;opacity:0}
+body.quiet #snow,body.quiet .hills,body.quiet .bulbs,body.quiet .moon,body.quiet #hud,body.quiet #dots{transition:opacity 3s;opacity:0}
 
 /* overlays */
 #thunder{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#0a0a1e}
@@ -214,6 +215,11 @@ body.quiet #snow,body.quiet .hills,body.quiet .bulbs,body.quiet .moon,body.quiet
 @keyframes flash{0%,30%,60%{background:#fff}15%,45%,100%{background:#0a0a1e}}
 #black{position:absolute;inset:0;z-index:30;background:#000;display:none}
 #black.on{display:block}
+#dots{position:absolute;left:0;right:0;bottom:112px;display:flex;justify-content:center;gap:10px;z-index:6;pointer-events:none}
+#dots b{display:block;width:14px;height:14px;border-radius:7px;background:rgba(10,20,64,.22)}
+#dots b.cur{width:96px;overflow:hidden}
+#dots b.cur i{display:block;height:100%;background:rgba(10,20,64,.62);transform-origin:left;animation:dotfill linear both}
+@keyframes dotfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #hud{position:absolute;left:44px;top:120px;z-index:6;font-size:30px;color:rgba(255,255,255,.6);font-family:system-ui,sans-serif}
 #bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;gap:8px;padding:10px;border-radius:16px;background:rgba(10,12,30,.92);font-family:system-ui,sans-serif;transition:opacity .4s}
 body.idle #bar{opacity:.28}
@@ -233,6 +239,7 @@ body.idle.quiet #bar{opacity:0;pointer-events:none}
   <svg class="hills" viewBox="0 0 1920 220" preserveAspectRatio="none"><ellipse cx="420" cy="230" rx="900" ry="150" fill="#cfdcff"/><ellipse cx="1500" cy="250" rx="1000" ry="180" fill="#e9efff"/><ellipse cx="960" cy="270" rx="1300" ry="140" fill="#f8faff"/></svg>
   <div id="glow"></div>
   <div id="hud"></div>
+  <div id="dots" aria-hidden="true"></div>
 
   <!-- PART 1: ARRIVING -->
   <section class="scene" id="a1" data-act="1" data-dur="14">
@@ -529,24 +536,13 @@ const cv=$("#snow"),cx=cv.getContext("2d"); const flakes=Array.from({length:130}
 /* ---------- applause vote: hold 1, 2 or 3 while the room cheers ---------- */
 const VK="kno-cheer-2026-12-04"; let votes={klaus:0,grinch:0,shaun:0};
 try{Object.assign(votes,JSON.parse(localStorage.getItem(VK)||"{}"))}catch(e){}
-let mic=null, micState="off", fake=null, held=null, ema=0, lastT=0;
-const HINT="Host: hold 1, 2 or 3 while the room cheers for that movie. Enter reveals the winner. ";
-function micNote(){const m={off:"",asking:"Allow the microphone in the browser prompt.",on:"Microphone is listening.",blocked:"No microphone: type a score in each box."}; $("#mchint").textContent=HINT+m[micState];}
-async function micOn(){ if(mic||micState==="asking") return; micState="asking"; micNote();
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume();
-    const an=AC.createAnalyser(); an.fftSize=2048; AC.createMediaStreamSource(st).connect(an); mic={an,buf:new Float32Array(an.fftSize)}; micState="on";
-  }catch(e){micState="blocked";} micNote();}
-function readLevel(){ if(fake!=null) return fake; if(!mic) return 0; mic.an.getFloatTimeDomainData(mic.buf); let q=0; for(let i=0;i<mic.buf.length;i++) q+=mic.buf[i]*mic.buf[i];
-  const db=10*Math.log10(q/mic.buf.length+1e-12); return Math.max(0,Math.min(100,(db+52)/44*100)); }
+let held=null, lastT=0;
+const HINT="Host: hold 1, 2 or 3 for as long as the room cheers for that movie. Enter reveals the winner.";
 function drawVotes(){ $$("#vote .mv").forEach(c=>{const n=votes[c.dataset.k]||0; const inp=$("input",c); if(document.activeElement!==inp) inp.value=n; $(".bar i",c).style.height=(8+112*Math.min(100,n)/100)+"px";}); try{localStorage.setItem(VK,JSON.stringify(votes))}catch(e){} }
-function hold(k){ if(held||!cur||cur.id!=="v1") return; if(AC&&AC.state==="suspended") AC.resume();
-  if(micState!=="on"&&fake==null){ micOn(); toast(micState==="blocked"?"No microphone. Type a score in each box.":"Allow the microphone, then hold the key again."); return; }
-  held=k; ema=0; $$("#vote .mv").forEach(c=>{c.classList.toggle("live",c.dataset.k===k); c.classList.remove("tied");}); $("#vsub").textContent="Make some noise for "+MOVIES.find(m=>m.k===k).t+"!"; }
-function release(k){ if(!held||(k&&k!==held)) return; held=null; $$("#vote .mv").forEach(c=>{c.classList.remove("live"); $(".bar u",c).style.height="0px";}); stage.style.setProperty("--lvl","0"); $("#vsub").textContent="Clap and cheer for your pick!"; drawVotes(); }
-function tick(dt){ if(!cur||cur.id!=="v1"||!held) return; const L=readLevel(); ema+=(L-ema)*Math.min(1,dt/.35);
-  stage.style.setProperty("--lvl",(ema/100).toFixed(3)); const c=$(`#vote .mv[data-k="${held}"]`); $(".bar u",c).style.height=(8+112*ema/100)+"px";
-  const sc=Math.round(ema); if(sc>(votes[held]||0)){votes[held]=sc; drawVotes();} if(ema>72&&Math.random()<.25) confetti(3); }
+function hold(k){ if(held||!cur||cur.id!=="v1") return; held=k; $$("#vote .mv").forEach(c=>{c.classList.toggle("live",c.dataset.k===k); c.classList.remove("tied");}); $("#vsub").textContent="Make some noise for "+MOVIES.find(m=>m.k===k).t+"!"; }
+function release(k){ if(!held||(k&&k!==held)) return; votes[held]=Math.round(votes[held]||0); held=null; $$("#vote .mv").forEach(c=>c.classList.remove("live")); stage.style.setProperty("--lvl","0"); $("#vsub").textContent="Clap and cheer for your pick!"; drawVotes(); }
+function tick(dt){ if(!cur||cur.id!=="v1"||!held) return; const v=Math.min(100,(votes[held]||0)+dt*14); votes[held]=v;
+  stage.style.setProperty("--lvl",(v/100).toFixed(3)); const c=$(`#vote .mv[data-k="${held}"]`); $(".bar i",c).style.height=(8+112*v/100)+"px"; $("input",c).value=Math.round(v); if(v>70&&Math.random()<.2) confetti(2); }
 function loop(t){requestAnimationFrame(loop); const dt=Math.min(.1,((t-lastT)/1000)||.016); lastT=t; tick(dt);}
 requestAnimationFrame(loop);
 $("#vote").addEventListener("pointerdown",e=>{const c=e.target.closest(".mv"); if(c&&!e.target.matches("input")) hold(c.dataset.k);});
@@ -583,9 +579,9 @@ function fillPool(sc){const key=sc.dataset.pool, list=POOLS[key]; if(!list) retu
   if(key==="joke"){$(".joke",sc).textContent=a; $(".punch",sc).textContent=b; later(()=>{if(cur===sc) SFX.pop();},7000);} else {$(".wyr",sc).innerHTML=`<div class="L">${a}</div><b>or</b><div class="R">${b}</div>`;}}
 function show(sc){ if(!sc) return; locals.forEach(t=>{clearTimeout(t);clearInterval(t)}); locals=[]; clearTimeout(timer);
   scenes.forEach(s=>s.classList.remove("on")); document.body.classList.remove("quiet"); cur=sc; fillPool(sc); sc.classList.add("on"); stage.dataset.act=sc.dataset.act;
-  const list=actScenes(sc.dataset.act); $("#hud").textContent=sc.dataset.act==="4"?"":NAMES[sc.dataset.act];
+  const list=actScenes(sc.dataset.act); $("#dots").innerHTML=list.map(x=>x===sc?`<b class="cur"><i style="animation-duration:${sc.dataset.dur||0}s"></i></b>`:"<b></b>").join(""); $("#hud").textContent=sc.dataset.act==="4"?"":NAMES[sc.dataset.act];
   $$("#bar [data-go]").forEach(b=>b.classList.toggle("cur",b.dataset.go===sc.dataset.act));
-  release(); $$(".fl").forEach(x=>x.remove()); HOOKS[sc.id]?.(); if(sc.id==="v1"){drawVotes(); micNote(); micOn();}
+  release(); $$(".fl").forEach(x=>x.remove()); HOOKS[sc.id]?.(); if(sc.id==="v1"){drawVotes(); $("#mchint").textContent=HINT;}
   if(auto&&sc.dataset.dur) timer=setTimeout(()=>step(1,true),sc.dataset.dur*1000);
   history.replaceState(null,"","#"+sc.id);}
 function step(d,loop){const list=actScenes(cur.dataset.act); let i=list.indexOf(cur)+d; if(loop||cur.dataset.act!=="4") i=(i+list.length)%list.length; else i=Math.max(0,Math.min(list.length-1,i)); if(list[i]!==cur||loop) show(list[i]);}
@@ -636,7 +632,7 @@ let idleT; const wake=()=>{document.body.classList.remove("idle"); clearTimeout(
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080); stage.style.transform=`scale(${s}) translate(-50%,-50%)`; stage.style.transformOrigin="0 0"; stage.style.left="50%"; stage.style.top="50%";}
 addEventListener("resize",fit); fit();
 show($(location.hash&&/^#[a-z]\d$/.test(location.hash)?location.hash:"#a1")||$("#a1"));
-window.__show={show,go,votes:()=>votes,reveal,thunder,tick,fake:v=>{fake=v},held:()=>held,mic:()=>micState};
+window.__show={show,go,votes:()=>votes,reveal,thunder,tick,held:()=>held};
 </script>
 </body>
 </html>
