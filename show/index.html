@@ -349,7 +349,7 @@ body.idle.quiet #bar{opacity:0;pointer-events:none}
     <h2>Vote for tonight's <em>movie</em></h2>
     <p class="sub" style="font-size:48px;margin-bottom:10px">Hands up for your pick. One vote each.</p>
     <div class="movies" data-movies="vote" id="vote"></div>
-    <p class="mchint">MC: click a movie for each hand, or type the count. Press Enter to reveal the winner.</p>
+    <p class="mchint">MC: each click adds 5. The minus button takes 1 away, or type the count. Press Enter to reveal the winner.</p>
   </section>
 
   <section class="scene" id="v2" data-act="4">
@@ -511,8 +511,8 @@ const cv=$("#snow"),cx=cv.getContext("2d"); const flakes=Array.from({length:130}
 const VK="kno-votes-2026-12-04"; let votes={klaus:0,grinch:0,shaun:0};
 try{Object.assign(votes,JSON.parse(localStorage.getItem(VK)||"{}"))}catch(e){}
 function drawVotes(){const max=Math.max(1,...Object.values(votes)); $$("#vote .mv").forEach(c=>{const n=votes[c.dataset.k]||0; const inp=$("input",c); if(document.activeElement!==inp) inp.value=n; $(".bar i",c).style.height=(8+142*n/max)+"px";}); try{localStorage.setItem(VK,JSON.stringify(votes))}catch(e){} }
-function addVote(k,d){votes[k]=Math.max(0,(votes[k]||0)+d); $$("#vote .mv").forEach(c=>c.classList.remove("tied")); drawVotes(); if(d>0) tone(500+votes[k]*12,.1,"triangle",.15);}
-$("#vote").addEventListener("click",e=>{const c=e.target.closest(".mv"); if(!c) return; if(e.target.matches("input")) return; addVote(c.dataset.k,e.target.matches(".minus")?-1:1);});
+function addVote(k,d){votes[k]=Math.max(0,(votes[k]||0)+d); $$("#vote .mv").forEach(c=>c.classList.remove("tied")); drawVotes(); if(d>0) tone(Math.min(1400,500+votes[k]*6),.1,"triangle",.15);}
+$("#vote").addEventListener("click",e=>{const c=e.target.closest(".mv"); if(!c) return; if(e.target.matches("input")) return; addVote(c.dataset.k,e.target.matches(".minus")?-1:5);});
 $("#vote").addEventListener("input",e=>{const c=e.target.closest(".mv"); votes[c.dataset.k]=Math.max(0,parseInt(e.target.value)||0); drawVotes();});
 function leaders(){const max=Math.max(...Object.values(votes)); return {max,list:MOVIES.filter(m=>votes[m.k]===max)};}
 function reveal(){const {max,list}=leaders(); if(max===0){toast("No votes yet. Click a movie to add votes."); return;}
