@@ -198,7 +198,9 @@ body.quiet #snow,body.quiet .hills,body.quiet .bulbs,body.quiet .moon,body.quiet
 #black.on{display:block}
 #hud{position:absolute;left:44px;top:120px;z-index:6;font-size:30px;color:rgba(255,255,255,.6);font-family:system-ui,sans-serif}
 #bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;gap:8px;padding:10px;border-radius:16px;background:rgba(10,12,30,.92);font-family:system-ui,sans-serif;transition:opacity .4s}
-body.idle #bar{opacity:0;pointer-events:none}
+body.idle #bar{opacity:.28}
+#bar:hover{opacity:1!important}
+body.idle.quiet #bar{opacity:0;pointer-events:none}
 #bar button{font:600 15px system-ui;color:#fff;background:#2a3158;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
 #bar button.cur{background:var(--amber);color:#1a1440}
 #bar span{color:#9aa5c0;font-size:13px;align-self:center;padding:0 6px}
