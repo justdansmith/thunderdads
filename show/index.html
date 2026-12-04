@@ -215,10 +215,10 @@ body.quiet #snow,body.quiet .hills,body.quiet .bulbs,body.quiet .moon,body.quiet
 @keyframes flash{0%,30%,60%{background:#fff}15%,45%,100%{background:#0a0a1e}}
 #black{position:absolute;inset:0;z-index:30;background:#000;display:none}
 #black.on{display:block}
-#dots{position:absolute;left:0;right:0;bottom:112px;display:flex;justify-content:center;gap:10px;z-index:6;pointer-events:none}
-#dots b{display:block;width:14px;height:14px;border-radius:7px;background:rgba(10,20,64,.22)}
-#dots b.cur{width:96px;overflow:hidden}
-#dots b.cur i{display:block;height:100%;background:rgba(10,20,64,.62);transform-origin:left;animation:dotfill linear both}
+#dots{position:absolute;left:0;right:0;bottom:116px;display:flex;justify-content:center;gap:12px;z-index:6;pointer-events:none}
+#dots b{display:block;width:18px;height:18px;border-radius:9px;background:rgba(255,255,255,.7);box-shadow:0 0 0 3px rgba(10,20,64,.45)}
+#dots b.cur{width:120px;overflow:hidden}
+#dots b.cur i{display:block;height:100%;background:#f0a500;transform-origin:left;animation:dotfill linear both}
 @keyframes dotfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #hud{position:absolute;left:44px;top:120px;z-index:6;font-size:30px;color:rgba(255,255,255,.6);font-family:system-ui,sans-serif}
 #bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;gap:8px;padding:10px;border-radius:16px;background:rgba(10,12,30,.92);font-family:system-ui,sans-serif;transition:opacity .4s}
