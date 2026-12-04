@@ -90,10 +90,11 @@ svg.deer.asleep .head{animation:none;transform:rotate(24deg)}
 .bubble{position:absolute;left:50%;bottom:450px;transform:translateX(-50%);background:#fff;color:#1a1440;font-size:44px;padding:14px 30px;border-radius:40px;white-space:nowrap}
 /* find the elf */
 .hides{display:flex;justify-content:center;align-items:flex-end;gap:70px;height:470px;margin-top:40px}
-.hide{position:relative;width:250px;height:330px;cursor:pointer}
+.hide{position:absolute;bottom:0;width:250px;height:330px;cursor:pointer;transition:left var(--ms,.8s) cubic-bezier(.45,0,.55,1),translate calc(var(--ms,.8s)/2) ease-in-out}
+.hide.hi{translate:0 -80px;z-index:3}
 .hide .cover{position:absolute;inset:0;z-index:2}
 .hide .cover svg{width:100%;height:100%}
-.hide .in{position:absolute;left:35px;bottom:40px;width:180px;z-index:1;transform-origin:50% 100%;transform:translateY(26px) scale(.5);transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
+.hide .in{position:absolute;left:52px;bottom:40px;width:146px;z-index:1;transform-origin:50% 100%;transform:translateY(26px) scale(.5);transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
 .hide.found .in{transform:translateY(-215px) scale(1)}
 .hide.shake .cover{animation:shake .5s}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
@@ -269,9 +270,9 @@ body.idle.quiet #bar{opacity:0;pointer-events:none}
     <div class="who bob" data-char="elf"></div>
   </section>
 
-  <section class="scene" id="a3" data-act="1" data-dur="20">
+  <section class="scene" id="a3" data-act="1" data-dur="23">
     <h2 class="pop">Where is the <em>elf</em> hiding?</h2>
-    <p class="sub pop d1">Point and shout it out!</p>
+    <p class="sub pop d1">Watch the elf hop into a present</p>
     <div class="hides" id="hides"></div>
     <div class="timer"><i></i></div>
   </section>
@@ -571,11 +572,28 @@ const every=(fn,ms)=>{const t=setInterval(fn,ms); locals.push(t); return t;};
 const actScenes=a=>scenes.filter(s=>s.dataset.act===String(a));
 const NAMES={1:"Part 1: Arriving",2:"Part 2: Popcorn",3:"Part 3: Pizza",4:"The vote"};
 const HOOKS={
- a3(){const kinds=["present","tub","snowman","box","bag"], at=Math.floor(Math.random()*5);
-   $("#hides").innerHTML=kinds.map((k,i)=>`<div class="hide pop" style="animation-delay:${.3+i*.25}s" data-i="${i}"><div class="in">${i===at?elfSVG():""}</div><div class="cover">${ART[k]}</div></div>`).join("");
-   const found=()=>{const h=$$("#hides .hide")[at]; if(h&&!h.classList.contains("found")){h.classList.add("found"); SFX.chime();}};
-   $("#hides").onclick=e=>{const h=e.target.closest(".hide"); if(!h) return; if(+h.dataset.i===at) found(); else {h.classList.remove("shake"); void h.offsetWidth; h.classList.add("shake"); SFX.pop();}};
-   later(found,12500);},
+ a3(){ /* cup game: watch the elf hop into a present, follow it while the presents swap, then point */
+   const LV=[{n:3,swaps:3,ms:1000},{n:3,swaps:5,ms:760},{n:4,swaps:6,ms:620},{n:5,swaps:8,ms:500}];
+   const li=(poolAt.a3=(poolAt.a3??-1)+1)%LV.length, lv=LV[li], n=lv.n, at=Math.floor(Math.random()*n), W=250, G=n>4?50:90;
+   const box=$("#hides"), sub=$("#a3 .sub"), slot=[...Array(n).keys()]; let open=false, last=-1;
+   box.style.cssText=`display:block;position:relative;width:${n*W+(n-1)*G}px;margin-left:auto;margin-right:auto;--ms:${lv.ms}ms`;
+   box.innerHTML=slot.map(i=>`<div class="hide" data-i="${i}" style="left:${i*(W+G)}px"><div class="in">${i===at?elfSVG():""}</div><div class="cover">${ART.present}</div></div>`).join("");
+   const cups=$$(".hide",box);
+   sub.textContent=`Level ${li+1}: watch the elf hop into a present`;
+   later(()=>cups[at].classList.add("found"),500);
+   later(()=>{cups[at].classList.remove("found"); sub.textContent="Keep your eyes on that present!";},2700);
+   const t0=3900;
+   for(let k=0;k<lv.swaps;k++) later(()=>{
+     let a=Math.random()<.65?slot[at]:Math.floor(Math.random()*n), b; do{b=Math.floor(Math.random()*n);}while(b===a||(a+b*10===last||b+a*10===last)&&n>2&&Math.random()<.9); last=a+b*10;
+     const ca=slot.indexOf(a), cb=slot.indexOf(b); slot[ca]=b; slot[cb]=a;
+     cups[ca].style.left=b*(W+G)+"px"; cups[cb].style.left=a*(W+G)+"px";
+     cups[ca].classList.add("hi"); later(()=>cups[ca].classList.remove("hi"),lv.ms/2); SFX.pop();
+   },t0+k*lv.ms);
+   const done=t0+lv.swaps*lv.ms+300;
+   const found=()=>{const h=cups[at]; if(h&&!h.classList.contains("found")){open=false; h.classList.add("found"); sub.textContent="There is the elf!"; SFX.chime(); confetti(60);}};
+   later(()=>{open=true; sub.textContent="Where did the elf end up? Point to it!";},done);
+   box.onclick=e=>{const h=e.target.closest(".hide"); if(!h||!open) return; if(+h.dataset.i===at) found(); else {h.classList.remove("shake"); void h.offsetWidth; h.classList.add("shake"); SFX.pop();}};
+   later(found,done+8000);},
  b1(){every(()=>{kernels(2,960,560); },260); later(()=>kernels(30,960,560),1500);},
  b3(){let i=Math.floor(Math.random()*SAYS.length); const put=()=>{const el=$("#says"); el.textContent=SAYS[i++%SAYS.length]; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");}; put(); every(put,5800);},
  v2(){const sc=$("#v2"); sc.classList.remove("done"); SFX.drum(3); later(()=>{const m=leaders().list[0]; $("#winname").textContent=m.t; $("#winicon").innerHTML=ART[m.a]; sc.classList.add("done"); SFX.tada(); confetti(); flock(m.k);},3200);},
