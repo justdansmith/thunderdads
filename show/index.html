@@ -256,7 +256,7 @@ body.idle.quiet #bar{opacity:0;pointer-events:none}
   <section class="scene" id="p1" data-act="0" data-dur="20">
     <div class="chip pop">Thunderdads present</div>
     <h1 class="pop d1">Kids <em>Night</em> Out</h1>
-    <p class="sub pop d3" id="doors">Starts at <b>6:00</b></p>
+    <p class="sub pop d3" id="doors">Starts at <b>6:15</b></p>
     <div class="rider bob" data-char="elf"></div>
     <div class="deerbig" data-char="deer"></div>
   </section>
@@ -619,9 +619,9 @@ const PRE=["p1","p2","p3","a3","p4","a2","p5","b3","p6","a6","p7","p8","a5","p9"
 const actScenes=a=>String(a)==="0"?PRE.map(id=>$("#"+id)):scenes.filter(s=>s.dataset.act===String(a));
 const NAMES={0:"Pre-show",1:"Part 1: Arriving",2:"Part 2: Popcorn",3:"Part 3: Pizza",4:"The vote"};
 const HOOKS={
- p1(){ /* counts down to doors at 6:00 PM by the laptop clock, then welcomes */
-   const el=$("#doors"); const put=()=>{const d=new Date(), t=new Date(d); t.setHours(18,0,0,0); const m=Math.ceil((t-d)/60000);
-     el.innerHTML=m>60?"Starts at <b>6:00</b>":m>1?`Starts in <b>${m} minutes</b>`:m===1?"Starts in <b>1 minute</b>":d.getHours()<21?"<b>is on!</b> Find a spot for your sleeping bag":"Thanks for coming!";};
+ p1(){ /* counts down to 6:15 PM by the laptop clock (Dan 2026-12-04), then welcomes */
+   const el=$("#doors"); const put=()=>{const d=new Date(), t=new Date(d); t.setHours(18,15,0,0); const m=Math.ceil((t-d)/60000);
+     el.innerHTML=m>60?"Starts at <b>6:15</b>":m>1?`Starts in <b>${m} minutes</b>`:m===1?"Starts in <b>1 minute</b>":d.getHours()<21?"<b>is on!</b> Find a spot for your sleeping bag":"Thanks for coming!";};
    put(); every(put,1000);},
  a3(){ /* cup game: watch the elf hop into a present, follow it while the presents swap, then point */
    const LV=[{n:3,swaps:3,ms:1000},{n:3,swaps:5,ms:760},{n:4,swaps:6,ms:620},{n:5,swaps:8,ms:500}];
