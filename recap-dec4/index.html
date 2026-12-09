@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kids Night Out recap | December 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b3a7a;--deep:#042c62;--ink:#12203a;--muted:#5b6680;--line:#d9deea;--bg:#f7f8fb;--gold:#fec322;--pale:#c9d6ec}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0a1020;overflow:hidden;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:56px 72px 64px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.slide.dark{background:var(--navy);color:#fff}
+h1,h2{font-family:Montserrat,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:68px;font-weight:800;line-height:1.05}
+h2{font-size:40px;font-weight:700;color:var(--navy)}
+.dark h2{color:#fff}
+.head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:34px}
+.head .n{font-family:Montserrat,sans-serif;font-weight:600;font-size:16px;color:var(--muted);letter-spacing:.08em}
+.mark{font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.22em;font-size:18px;color:var(--gold)}
+.sub{font-size:28px;color:var(--pale);margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.stat .big{font-family:Montserrat,sans-serif;font-weight:800;font-size:84px;line-height:1;color:var(--navy)}
+.dark .stat .big{color:#fff}
+.stat .lab{font-size:24px;line-height:1.25;color:var(--muted);margin-top:12px}
+.dark .stat .lab{color:var(--pale)}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;flex:1;min-height:0}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{font-size:25px;line-height:1.3;padding:13px 0;border-bottom:1px solid var(--line)}
+ul.plain li b{font-family:Montserrat,sans-serif;color:var(--navy)}
+.dark ul.plain li{border-color:rgba(255,255,255,.2)}
+.rule{border-left:3px solid var(--navy);padding:4px 0 4px 20px;font-size:27px;line-height:1.3;font-weight:600;color:var(--ink)}
+.note{font-size:18px;color:var(--muted);margin-top:auto}
+/* vertical bars */
+.bars{display:flex;align-items:flex-end;gap:28px;height:360px;border-bottom:2px solid var(--ink);padding:0 8px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:100%;background:var(--pale);border-radius:3px 3px 0 0}
+.bar.hi i{background:var(--navy)}
+.bar.gold i{background:var(--gold)}
+.bar .v{font-family:Montserrat,sans-serif;font-weight:700;font-size:26px;color:var(--navy);margin-bottom:8px}
+.xl{display:flex;gap:28px;padding:10px 8px 0}
+.xl span{flex:1;text-align:center;font-size:20px;color:var(--muted);line-height:1.2}
+/* split bar */
+.split{display:flex;height:64px;border-radius:3px;overflow:hidden;margin-bottom:30px}
+.split div{height:100%}
+table{border-collapse:collapse;width:100%}
+td{font-size:25px;padding:13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.a{text-align:right;font-family:Montserrat,sans-serif;font-weight:700;color:var(--navy);white-space:nowrap;padding-left:24px}
+td small{display:block;font-size:18px;color:var(--muted);margin-top:3px}
+td .sw{display:inline-block;width:16px;height:16px;border-radius:2px;margin-right:12px;vertical-align:-1px}
+tr.tot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}
+#dots{position:absolute;left:72px;bottom:26px;display:flex;gap:8px}
+#dots b{width:9px;height:9px;border-radius:50%;background:var(--line)}
+#dots b.on{background:var(--navy)}
+.darkdots #dots b{background:rgba(255,255,255,.3)}
+.darkdots #dots b.on{background:var(--gold)}
+@page{size:1280px 720px;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{height:auto;overflow:visible;background:#fff}
+ #stage{position:static;transform:none!important;width:1280px;height:auto}
+ .slide{display:flex!important;position:relative;inset:auto;width:1280px;height:720px;break-after:page}
+ #dots{display:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide dark">
+  <div class="mark">THUNDERDADS</div>
+  <div style="margin-top:96px">
+    <h1>Kids Night Out recap</h1>
+    <div class="sub">Friday December 4 at the Thornhill MPR</div>
+  </div>
+  <div class="stats" style="margin-top:auto;margin-bottom:36px">
+    <div class="stat"><div class="big">91</div><div class="lab">kids<br>signed in</div></div>
+    <div class="stat"><div class="big">$2,607</div><div class="lab">raised<br>on Givebutter</div></div>
+    <div class="stat"><div class="big">$1,110</div><div class="lab">left after the costs<br>we know so far</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="head"><h2>Who came</h2><span class="n">2 / 6</span></div>
+  <div class="cols">
+    <div>
+      <div class="stats" style="grid-template-columns:1fr 1fr;gap:36px 40px">
+        <div class="stat"><div class="big">21</div><div class="lab">1st graders<br>the biggest group</div></div>
+        <div class="stat"><div class="big">15</div><div class="lab">2nd graders<br>the next biggest</div></div>
+        <div class="stat"><div class="big">14</div><div class="lab">walked over from<br>Kids' Club after-care</div></div>
+        <div class="stat"><div class="big">9</div><div class="lab">on the list<br>who did not come</div></div>
+      </div>
+    </div>
+    <ul class="plain">
+      <li>Every grade from TK through 5th was there.</li>
+      <li><b>100 kids</b> were on the door list.</li>
+      <li>All 91 kids were signed out at pickup.</li>
+      <li>Grade, allergies and pickup adults on every ticket gave the door one list for sign-in and sign-out.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="head"><h2>Money raised</h2><span class="n">3 / 6</span></div>
+  <div class="cols">
+    <div>
+      <div class="bars">
+        <div class="bar"><span class="v">$3,640</span><i style="height:300px"></i></div>
+        <div class="bar"><span class="v">$2,180</span><i style="height:180px"></i></div>
+        <div class="bar hi"><span class="v">$2,607</span><i style="height:215px"></i></div>
+      </div>
+      <div class="xl"><span>September</span><span>October</span><span>December 4</span></div>
+    </div>
+    <ul class="plain">
+      <li><b>$2,355</b> came from tickets.</li>
+      <li><b>$252</b> came from donations. 27 of the 71 ticket orders added one.</li>
+      <li><b>20 kids</b> came on the free Parent &amp; Kid ticket. Eight of those families donated $100 between them.</li>
+      <li><b>6 tickets</b> were pay what you can at $5.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="head"><h2>Costs so far</h2><span class="n">4 / 6</span></div>
+  <div class="split">
+    <div style="width:22.01%;background:#0b3a7a"></div>
+    <div style="width:21.39%;background:#5f86c4"></div>
+    <div style="width:14.04%;background:#12203a"></div>
+    <div style="width:42.56%;background:var(--gold)"></div>
+  </div>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <table>
+      <tr><td><span class="sw" style="background:#0b3a7a"></span>Pizza<small>16 pizzas</small></td><td class="a">$573.68</td></tr>
+      <tr><td><span class="sw" style="background:#5f86c4"></span>OUSD facility fee through Facilitron<small>Room $124.00, four hours of custodial staff $383.64, supplies $50.00</small></td><td class="a">$557.64</td></tr>
+      <tr><td><span class="sw" style="background:#12203a"></span>Event supplies<small>$300 of reusable gear (mops, snow machine, snowballs) plus $66.13 for popcorn kernels, cups and a mop</small></td><td class="a">$366.13</td></tr>
+      <tr class="tot"><td><span class="sw" style="background:var(--gold)"></span>Left from $2,607</td><td class="a">$1,109.55</td></tr>
+    </table>
+    <div>
+      <div class="rule">The room now costs almost<br>as much as the food.</div>
+    </div>
+  </div>
+  <div class="note">Before Givebutter processing fees and any receipts still coming in through the reimbursement form.</div>
+</section>
+
+<section class="slide">
+  <div class="head"><h2>When families bought tickets</h2><span class="n">5 / 6</span></div>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div>
+      <div class="bars" style="height:340px">
+        <div class="bar"><span class="v">11</span><i style="height:71px"></i></div>
+        <div class="bar"><span class="v">24</span><i style="height:154px"></i></div>
+        <div class="bar"><span class="v">7</span><i style="height:45px"></i></div>
+        <div class="bar"><span class="v">18</span><i style="height:116px"></i></div>
+        <div class="bar gold"><span class="v">42</span><i style="height:270px"></i></div>
+      </div>
+      <div class="xl"><span>Nov 17<br>to 30</span><span>Tue<br>Dec 1</span><span>Wed<br>Dec 2</span><span>Thu<br>Dec 3</span><span>Fri Dec 4<br>event day</span></div>
+    </div>
+    <ul class="plain">
+      <li><b>42 of 102</b> tickets were bought on the day of the event.</li>
+      <li><b>17</b> of those came in after 5 PM.</li>
+      <li>We sized the pizza order off the live count.</li>
+      <li>An earlier cutoff or a reminder the day before would make food and staffing easier to plan.</li>
+    </ul>
+  </div>
+  <div class="note">Ticket export taken at 6:35 PM on December 4.</div>
+</section>
+
+<section class="slide dark">
+  <div class="mark">THUNDERDADS</div>
+  <div style="margin-top:56px"><h2 style="font-size:52px">What comes next</h2></div>
+  <div class="cols" style="margin-top:36px;grid-template-columns:1fr 1fr">
+    <ul class="plain">
+      <li>The next Kids Night Out is <span style="color:var(--gold);font-weight:700">January 22</span>.</li>
+      <li>The run binder and the door list template are ready to share.</li>
+      <li>A full cost sheet follows once the receipts are in.</li>
+    </ul>
+    <ul class="plain">
+      <li>Should ticket sales close earlier?</li>
+      <li>How do we plan for the facility fee?</li>
+      <li>Thanks to Jason for running the show and to all the dads who staffed the night.</li>
+    </ul>
+  </div>
+</section>
+
+<div id="dots"></div>
+</div>
+<script>
+const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage'),dots=document.getElementById('dots');
+S.forEach(()=>dots.appendChild(document.createElement('b')));
+let i=0;
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));stage.classList.toggle('darkdots',S[i].classList.contains('dark'));if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1))}
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key))show(i+1);if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))show(i-1)});
+addEventListener('click',e=>show(i+(e.clientX<innerWidth/3?-1:1)));
+addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
